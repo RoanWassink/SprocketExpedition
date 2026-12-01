@@ -2,7 +2,7 @@
 
 <!-- sp-compat {"hamish.sprocket": ">=0.2.56.2", "bepinex.bepinex": "6.0.0-be.788"} -->
 
-A standalone roguelite campaign mode for **Sprocket** (Geometric Internals). Start with an era-appropriate tank and a fleet budget, pick battles from risk-tiered encounter cards, fight custom-placed AI formations, earn funds, supply and bonus items, upgrade your design in the native designer between fights, and push through every playable era to the boss battles and Endless mode.
+A standalone roguelite campaign mode for **Sprocket**. Start with an era-appropriate tank and a fleet budget, pick battles from risk-tiered encounter cards, fight custom-placed AI formations, earn funds, supply and bonus items, upgrade your design in the native designer between fights, and push through every playable era to the boss battles and Endless mode.
 
 - **Version:** `0.6.7` (Public Beta)
 - **Tested / Qualified Game Versions:** Sprocket `0.2.56.3` (Steam build `26757044`) and `0.2.56.2`
@@ -81,22 +81,31 @@ A standalone roguelite campaign mode for **Sprocket** (Geometric Internals). Sta
 
 ---
 
+## Sprocket Cold War Pack Integration
+
+Expedition works completely standalone on vanilla Sprocket (WWI through Latewar), using Sprocket's built-in tanks and any custom tanks you add.
+
+If you also install **[Sprocket Cold War Pack](https://github.com/RoanWassink/SprocketColdWarPack)**, Expedition automatically integrates with it:
+- **Cold War eras (`Coldwar1`, `Coldwar2`, `Coldwar3`):** Expedition detects all three Cold War eras automatically and extends your campaign through modern armoured warfare.
+- **Night battles & long-range combat:** Later eras feature longer engagement distances and pitch-dark night battles where Cold War Pack's thermal sights, image intensifiers, IR searchlights, and headlights have real tactical value.
+- **AI & destruction synergy:** Works seamlessly alongside Cold War Pack's **Tactical AI**, **Plate Destruction**, **Expanded Ballistics**, and **AI Orders** (already bundled here).
+- **Optional Cold War Tank Addon (`SprocketExpedition-ColdWarTanks-v0.6.7.zip`):** Adds 20 Cold War and modern tank blueprints (`2S38`, `T-72A/B`, `T-80B/BVM`, `T-84 Oplot-M`, `T-90A`, `Leopard 1/2A4/2A5/2A6`, `STRV-122A`, `Puma II`, `PzH6000`, `VRRC`, etc.) to `custom-tanks\`. **This optional addon requires Sprocket Cold War Pack** because those blueprints use Cold War Pack parts.
+
+---
+
 ## Adding Custom Enemy Tanks
 
-Out of the box, Expedition uses Sprocket's built-in vehicle blueprints across every playable era (WWI through Latewar in vanilla). You can add or update custom tanks at any time with zero scripts or hashes:
+Out of the box, Expedition uses Sprocket's built-in vehicle blueprints across every playable era (WWI through Latewar in vanilla). You can add or update custom tanks at any time with zero scripts:
 
-1. **Drop-in folders (easiest for individual tanks):**
-   - Drop any normal `.blueprint` file directly into `BepInEx\config\SprocketExpedition\custom-tanks\` (or `custom-tanks-dangerous\` to restrict it to **Dangerous** encounters).
-   - Overwrite a file whenever you update a design — your next New Game picks it up automatically, and it **automatically replaces older copies with the same design name** in `community-blueprints\`.
+1. **Drop-in folders (easiest for individual blueprints):**
+   - Drop any normal `.blueprint` file directly into `BepInEx\config\SprocketExpedition\custom-tanks\` (or `custom-tanks-dangerous\` to restrict tough/OP designs strictly to **Dangerous** encounter cards — never as bosses, rewards, or on Cautious/Standard cards).
+   - Overwrite a file whenever you update a design — your next New Game picks it up automatically.
 2. **Direct Sprocket faction sync (`[Campaign] SourceFactions`):**
    - By default Expedition reads the **`Expedition Spawns`** faction (`Documents\My Games\Sprocket\Factions\Expedition Spawns\Blueprints\Vehicles\`).
-   - You can list one or more of your own Sprocket factions in `BepInEx\config\sprocket.expedition.cfg` under `[Campaign] SourceFactions` (semicolon-separated, e.g. `Expedition Spawns;MyFaction`). Saving a tank in Sprocket's designer immediately makes the updated version available for your next New Game without copying files.
+   - You can list one or more of your own Sprocket factions in **Settings → Mod settings → Expedition → Source Factions** (or in `BepInEx\config\sprocket.expedition.cfg`, semicolon-separated, e.g. `Expedition Spawns;MyFaction`). Saving a tank in Sprocket's designer immediately makes the updated version available for your next New Game without copying files.
    - `Autosave.blueprint` is skipped automatically in every faction and drop-in folder.
-3. **Community & Dangerous-only pools (content packs):**
-   - `BepInEx\config\SprocketExpedition\community-blueprints\` and `community-blueprints-dangerous\` continue to support content-addressed `<sha256>.blueprint` markers backed by `content-library\blueprint-blobs\`.
-   - Tanks placed in `custom-tanks-dangerous\` or `community-blueprints-dangerous\` only appear on **Dangerous** encounter cards (never as bosses, rewards, or on Cautious/Standard cards).
-4. **Part validation:** Designs referencing parts not installed in your current game are skipped safely with a warning in `BepInEx\LogOutput.log`, preventing empty/instant-victory spawns.
-5. Changes to your blueprint pool apply to **new runs**; active runs keep their pinned catalogue.
+3. **Part validation:** Designs referencing parts not installed in your current game are skipped safely with a warning in `BepInEx\LogOutput.log`, preventing empty/instant-victory spawns.
+4. Changes to your blueprint pool apply to **new runs**; active runs keep their pinned catalogue.
 
 ---
 
@@ -136,7 +145,6 @@ Settings are stored at `BepInEx\config\sprocket.expedition.cfg`:
 - **Live testing status:** Core campaign rules, offer generation, save/restore, and hook safety are covered by automated managed suites; full end-to-end playtesting across all eras, bosses, and community mods is ongoing during this public beta.
 - **Battle maps:** Uses all six native Deathmatch maps: *Defence*, *Fields*, *Dunes*, *Taiga* (snow), *Railway*, and *No Tank's Land*.
 - **Team size limits:** Battles are capped at 8 friendly tanks (including the player) and 12 enemy tanks (20 total) to stay within native map spawn marker limits.
-- **Custom audio:** Custom soundtrack files must be uncompressed PCM16 WAV files placed under `BepInEx\plugins\SprocketExpedition\Audio\`.
 - **Windows integrity level:** Never extract or run developer tools inside the Sprocket install directory from a low-integrity sandbox; if Sprocket starts at Low integrity, saving designs in the editor can fail.
 
 ---
