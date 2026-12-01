@@ -39,7 +39,7 @@ A standalone roguelite campaign mode for **Sprocket** (Geometric Internals). Sta
            custom-tanks\             (Drop your own .blueprint files here)
            custom-tanks-dangerous\   (Dangerous-only .blueprint files)
    ```
-5. *(Optional — Cold War Pack users only)* Download `SprocketExpedition-ColdWarTanks-v0.6.7.zip` and extract it into your Sprocket game folder to add 23 Cold War / modern tank blueprints to `custom-tanks\`. These tanks require [Sprocket Cold War Pack](https://github.com/RoanWassink/SprocketColdWarPack).
+5. *(Optional — Cold War Pack users only)* Download `SprocketExpedition-ColdWarTanks-v0.6.7.zip` and extract it into your Sprocket game folder to add 20 Cold War / modern tank blueprints to `custom-tanks\`. These tanks require [Sprocket Cold War Pack](https://github.com/RoanWassink/SprocketColdWarPack).
 6. Launch Sprocket normally via Steam. You will see an **Expedition** button in the main menu directly below *Custom Battle*.
 
 ### Updating / Rollback
