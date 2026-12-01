@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DefineConstants>CAMPAIGN</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/SprocketExpedition.Core/SprocketExpedition.Core.csproj" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignNativeCatalogue.cs" Link="CampaignNativeCatalogue.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignEraAvailability.cs" Link="CampaignEraAvailability.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignCatalogueArchive.cs" Link="CampaignCatalogueArchive.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignBlueprintBlob.cs" Link="CampaignBlueprintBlob.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignReadSafety.cs" Link="CampaignReadSafety.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignSlotReadGate.cs" Link="CampaignSlotReadGate.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignSlotManager.cs" Link="CampaignSlotManager.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignSlotPolicy.cs" Link="CampaignSlotPolicy.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignResumePreparation.cs" Link="CampaignResumePreparation.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignCardMetadataCache.cs" Link="CampaignCardMetadataCache.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignCustomTankPolicy.cs" Link="CampaignCustomTankPolicy.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignMapPool.cs" Link="CampaignMapPool.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignFormationLabels.cs" Link="CampaignFormationLabels.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignTankNamePolicy.cs" Link="CampaignTankNamePolicy.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignBossRoster.cs" Link="CampaignBossRoster.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignBossCandidatePolicy.cs" Link="CampaignBossCandidatePolicy.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignTestPool.cs" Link="CampaignTestPool.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignVeteranStore.cs" Link="CampaignVeteranStore.cs" />
+  </ItemGroup>
+</Project>

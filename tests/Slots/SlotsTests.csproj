@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignSlotReadGate.cs" Link="CampaignSlotReadGate.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignReadSafety.cs" Link="CampaignReadSafety.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignCatalogueArchive.cs" Link="CampaignCatalogueArchive.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignBlueprintBlob.cs" Link="CampaignBlueprintBlob.cs" />
+    <ProjectReference Include="../../src/SprocketExpedition.Core/SprocketExpedition.Core.csproj" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignSlotPolicy.cs" Link="CampaignSlotPolicy.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignSlotManager.cs" Link="CampaignSlotManager.cs" />
+    <Compile Include="../../src/SprocketExpedition.Game/CampaignResumePreparation.cs" Link="CampaignResumePreparation.cs" />
+  </ItemGroup>
+</Project>

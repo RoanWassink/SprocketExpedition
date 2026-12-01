@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.tools/
+artifacts/
+opencode.local.json
+*.user
+*.local.txt
+

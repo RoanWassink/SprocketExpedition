@@ -1,0 +1,39 @@
+﻿{
+    "Format":  "expedition.music.v1",
+    "Files":  [
+                  {
+                      "SourceMp3Sha256":  "A24306089B4167CA6E45825E6EF2342971C63FBEBD6C15FAA2E2937349DA84E4",
+                      "Sha256":  "B4BE13479A7892B0FD0FF64E01AFDAB448786A0AD4CDE0F7A282E5EF92DBE8C8",
+                      "Name":  "Mechanical Tension.wav"
+                  },
+                  {
+                      "SourceMp3Sha256":  "567E2015EF11912A14A81F01EFE65925C2945CA6BE401C0A8796AD4CBDBF4CE0",
+                      "Sha256":  "385B887DB0DEC78CBE03EDEC18702C556F9AC40EB353E60306F7F2A52DCA189C",
+                      "Name":  "Minimal Focus Loop.wav"
+                  },
+                  {
+                      "SourceMp3Sha256":  "CDC48925238DE5208289FA89D82C3EDDA5835E5499A4692E2CBF8256BC77CE4D",
+                      "Sha256":  "79B86D08DEDAEA8B35D3F797F504153ED348FB8F4A67A6A85265052BB6786C72",
+                      "Name":  "Heavy Industry.wav"
+                  },
+                  {
+                      "SourceMp3Sha256":  "DEDAA27F6CFE087E56EFDD809C846FF8CA4A22252104133C6D84DE1AA7C10DE5",
+                      "Sha256":  "22D40B08156C536A319B145D20D4F5CE7E86220178CAAF27CE577340975D676D",
+                      "Name":  "Triumph Complete.wav"
+                  },
+                  {
+                      "SourceMp3Sha256":  "3BC67762F1D6119A6220CCE5DAAB57D9999896F6C3EE612D8E2C71CF45682942",
+                      "Sha256":  "022F6DEACD53BDA067A69BE62AA997CFDBB4669356A46E325D25A67A3AEE8630",
+                      "Name":  "Skill Issue.wav"
+                  },
+                  {
+                      "SourceMp3Sha256":  "AB094DC15826A737474578FFBE2441DF83679A1EA9ED21935884D21796B2829A",
+                      "Sha256":  "91EC52F8F7FDB543A745932822D0AB52BA3526BF6014AB11A6A8F56FB79DA263",
+                      "Name":  "The Final Blow.wav"
+                  },
+                  {
+                      "Sha256":  "29E281A0CE1F9D7778AAEF07B882D1B69F84FC6CA125202C5AD7464711779A79",
+                      "Name":  "MUSIC-NOTICE.md"
+                  }
+              ]
+}
