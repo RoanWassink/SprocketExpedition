@@ -119,6 +119,10 @@ public static class DirectedPlanPolicy
         return result;
     }
 
+    // Director 0.1.6 was compiled against the original three-argument signature.
+    public static DirectedCard TrimTeams(DirectedCard card, string path, Action<string>? warn)
+        => TrimTeams(card, path, warn, BattleTeamLimits.Enemies, BattleTeamLimits.FriendlyIncludingPlayer);
+
     // Retain input order, trimming from the tail. Reserve exactly one boss hull
     // before keeping escorts/extras, even when the boss group is last.
     public static DirectedCard TrimTeams(DirectedCard card, string path = "$.Card", Action<string>? warn = null,

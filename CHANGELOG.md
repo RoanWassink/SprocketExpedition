@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.8 (2026-12-19) — Sprocket 0.2.57.2
+
+- Restored the campaign menu and battles on Sprocket 0.2.57.2 (Steam build 27481855).
+- Updated the bundled AI Orders and UI Kit so the campaign and Cold War Pack can be installed in either order.
+- Fixed a compatibility issue that could prevent Director 0.1.6 from preparing encounter cards.
+
+For Sprocket 0.2.56.2 and 0.2.56.3, use Expedition v0.6.7.
+
 ## 0.6.7 (2026-11-29) — True Dark Night Battles & Full-Map Varied Long-Range Spawns
 
 - **Fixed Night & Time-of-Day lighting to match Sprocket's true solar cycle:**

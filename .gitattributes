@@ -1,0 +1,2 @@
+# Keep the encounter fixtures byte-identical to the LF-delimited generator output.
+tests/Encounters/golden/*-offers.txt text eol=lf

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace SprocketExpedition.Game;
 
-[BepInPlugin("sprocket.expedition", "Sprocket Expedition", "0.6.7")]
+[BepInPlugin("sprocket.expedition", "Sprocket Expedition", "0.6.8")]
 #if CAMPAIGN
 [BepInDependency(SprocketUiKit.UiKit.PluginGuid, ">=0.1.3 <0.2.0")]
 #endif

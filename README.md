@@ -1,17 +1,18 @@
 # Sprocket Expedition
 
-<!-- sp-compat {"hamish.sprocket": ">=0.2.56.2", "bepinex.bepinex": "6.0.0-be.788"} -->
+<!-- sp-compat {"hamish.sprocket": "0.2.57.2", "bepinex.bepinex": "6.0.0-be.788"} -->
 
 A standalone roguelite campaign mode for Sprocket. You start with an era-appropriate tank and a fleet budget, pick battles from risk-tiered encounter cards, fight custom-placed AI formations, earn funds and bonus items, upgrade your design in the designer between fights, and push through every playable era into Endless mode.
 
-- Version: `0.6.7` (Public Beta)
-- Tested game versions: Sprocket `0.2.56.3` (Steam build `26757044`) and `0.2.56.2`
+- Version: `0.6.8` (Public Beta)
+- **For Sprocket 0.2.57.2** (Steam build `27481855`), download [Expedition v0.6.8](https://github.com/RoanWassink/SprocketExpedition/releases/tag/v0.6.8).
+- **For Sprocket 0.2.56.2 or 0.2.56.3**, use [Expedition v0.6.7](https://github.com/RoanWassink/SprocketExpedition/releases/tag/v0.6.7).
 - Plugin GUID: `sprocket.expedition`
 - Author: Nero
 
 ## Requirements
 
-1. Sprocket `0.2.56.3` (or `0.2.56.2`) on Windows x64.
+1. Sprocket `0.2.57.2` on Windows x64 for this release.
 2. BepInEx 6 IL2CPP (`6.0.0-be.788`) with the [Sprocket Mod Loader](https://github.com/Hans21223/Sprocket-Mod-Loader) patch (`v1.2.3` or newer).
 3. Included in the release ZIP:
    - Sprocket UI Kit (`0.1.13`, MIT), required shared UI library.
@@ -22,7 +23,7 @@ A standalone roguelite campaign mode for Sprocket. You start with an era-appropr
 
 1. Close Sprocket completely.
 2. Make sure BepInEx 6 (patched with Sprocket Mod Loader) is installed. If you just installed BepInEx, start Sprocket once and close it again.
-3. Download `SprocketExpedition-v0.6.7.zip` from [Releases](../../releases). Do not use GitHub's *Code -> Download ZIP*, because that only contains source code.
+3. Download `SprocketExpedition-v0.6.8.zip` from [Releases](https://github.com/RoanWassink/SprocketExpedition/releases/tag/v0.6.8). Do not use GitHub's *Code -> Download ZIP*, because that only contains source code.
 4. Extract the contents of the ZIP directly into your Sprocket game folder (the folder containing `Sprocket.exe`), merging with `BepInEx`:
    ```text
    <Sprocket>\BepInEx\
@@ -35,7 +36,7 @@ A standalone roguelite campaign mode for Sprocket. You start with an era-appropr
            custom-tanks\             (Drop your own .blueprint files here)
            custom-tanks-dangerous\   (Dangerous-only .blueprint files)
    ```
-5. Optional, for Cold War Pack users only: download `SprocketExpedition-ColdWarTanks-v0.6.7.zip` and extract it into your Sprocket game folder to add 20 Cold War and modern tank blueprints to `custom-tanks\`. Those tanks require [Sprocket Cold War Pack](https://github.com/RoanWassink/SprocketColdWarPack).
+5. Optional, for [Cold War Pack v1.5.2](https://github.com/RoanWassink/SprocketColdWarPack/releases/tag/v1.5.2) users only: download `SprocketExpedition-ColdWarTanks-v0.6.8.zip` and extract it into your Sprocket game folder to add 20 Cold War and modern tank blueprints to `custom-tanks\`. Those tanks require [Sprocket Cold War Pack](https://github.com/RoanWassink/SprocketColdWarPack).
 6. Launch Sprocket through Steam. An **Expedition** button appears in the main menu directly below *Custom Battle*.
 
 ### Updating and rollback
@@ -78,7 +79,7 @@ Expedition works completely standalone on vanilla Sprocket (WWI to Latewar), usi
 
 If you also install [Sprocket Cold War Pack](https://github.com/RoanWassink/SprocketColdWarPack), Expedition detects all three Cold War eras (`Coldwar1`, `Coldwar2`, `Coldwar3`) automatically and extends the campaign through modern armoured warfare. Later eras bring longer engagement distances and pitch-dark night battles where Cold War Pack's thermal sights, image intensifiers, IR searchlights, and headlights become genuinely useful, alongside Tactical AI, Plate Destruction, Expanded Ballistics, and the bundled AI Orders.
 
-If you want extra modern opponents right away, the optional `SprocketExpedition-ColdWarTanks-v0.6.7.zip` addon adds 20 Cold War and modern tank blueprints (`2S38`, `T-72A/B`, `T-80B/BVM`, `T-84 Oplot-M`, `T-90A`, `Leopard 1/2A4/2A5/2A6`, `STRV-122A`, `Puma II`, `PzH6000`, `VRRC`, and more) to `custom-tanks\`. That optional addon requires Sprocket Cold War Pack because those blueprints use Cold War Pack parts.
+If you want extra modern opponents right away, the optional `SprocketExpedition-ColdWarTanks-v0.6.8.zip` addon adds 20 Cold War and modern tank blueprints (`2S38`, `T-72A/B`, `T-80B/BVM`, `T-84 Oplot-M`, `T-90A`, `Leopard 1/2A4/2A5/2A6`, `STRV-122A`, `Puma II`, `PzH6000`, `VRRC`, and more) to `custom-tanks\`. That optional addon requires Sprocket Cold War Pack because those blueprints use Cold War Pack parts.
 
 ## Adding custom enemy tanks
 

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using SprocketExpedition.Core;
+using SprocketExpedition.Core.Directing;
 using SprocketExpedition.Core.Encounters;
 using SprocketExpedition.Core.Persistence;
 using SprocketExpedition.Core.Run;
@@ -8,6 +9,22 @@ namespace EncountersTests;
 
 public static class V9GameplayTests
 {
+    public static void DirectorThreeArgumentTrimKeepsDefaultTeamLimits()
+    {
+        Func<DirectedCard, string, Action<string>?, DirectedCard> trim = DirectedPlanPolicy.TrimTeams;
+        var card = new DirectedCard
+        {
+            Enemies = new[] { new DirectedUnit { BlueprintId = "enemy", Count = 20 } },
+            Allies = new[] { new DirectedUnit { BlueprintId = "ally", Count = 20 } }
+        };
+        var warnings = new List<string>();
+        var result = trim(card, "$.Card", warnings.Add);
+        TestAssert.Equal(BattleTeamLimits.Enemies, result.Enemies.Single().Count);
+        TestAssert.Equal(BattleTeamLimits.FriendlyIncludingPlayer - 1, result.Allies.Single().Count);
+        TestAssert.Equal(2, warnings.Count);
+        TestAssert.Equal(5, DirectedPlanPolicy.TrimTeams(card, maxEnemies: 5).Enemies.Single().Count);
+    }
+
     public static void DefaultDifficultyIsRegular125()
     {
         TestAssert.Equal(1.25m, DifficultySettings.Default.EnemyBudgetMultiplier);
