@@ -1,0 +1,139 @@
+name: Nexus Mods
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Upload the latest stable release after validation
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-main-file
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.repository == 'RoanWassink/SprocketExpedition' &&
+      ((github.event_name == 'release' && !github.event.release.prerelease) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MOD_ID: '37507949395990'
+      SPROCKET_MOD: '22'
+      TITLE: 'Sprocket Expedition'
+    steps:
+      # Download the published binary without checking out or executing any release code.
+      - name: Validate latest release, compatibility and ZIP
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+        shell: python
+        run: |
+          import hashlib, json, os, re, secrets, subprocess, zipfile
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          latest = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/releases/latest"]))
+          tag = latest["tag_name"]
+          if latest["draft"] or latest["prerelease"] or not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+              raise SystemExit("Expected a published stable vX.Y.Z release")
+          if os.getenv("EVENT_TAG") and os.environ["EVENT_TAG"] != tag:
+              raise SystemExit("Only the latest stable release can update Nexus")
+          body = latest["body"].replace("\r", "")
+          match = re.search(r"<!--\s*sp-compat\s+({.*?})\s*-->", body)
+          if not match:
+              raise SystemExit("Add sp-compat metadata to the GitHub release")
+          game = json.loads(match[1])["hamish.sprocket"]
+          if not isinstance(game, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}", game):
+              raise SystemExit("Specify an exact four-part Sprocket version")
+          section = re.search(r"(?ims)^## (?:What changed|Changes|Changelog|Fixes)[ \t]*\n(.+?)(?=^## |\Z)", body)
+          notes = section[1].strip() if section else ""
+          if not notes:
+              raise SystemExit("Add a '## What changed' section to the GitHub release")
+          notes = f"For Sprocket {game}.\n\n{notes}"
+          name = f"SprocketExpedition-{tag}.zip"
+          asset, = [a for a in latest["assets"] if a["name"] == name and a["state"] == "uploaded"]
+          subprocess.run(["gh", "release", "download", tag, "-R", repo, "-p", name], check=True)
+          path = Path(name)
+          with path.open("rb") as stream:
+              digest = "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
+          if digest != asset["digest"] or path.stat().st_size != asset["size"]:
+              raise SystemExit("GitHub release asset integrity check failed")
+          with zipfile.ZipFile(path) as archive:
+              if "BepInEx/plugins/SprocketExpedition/SprocketExpedition.Game.dll" not in archive.namelist() or archive.testzip() is not None:
+                  raise SystemExit("Missing plugin or invalid ZIP")
+          print(name, digest, "for Sprocket", game)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"filename={name}\nversion={tag[1:]}\ngame={game}", file=out)
+              end = secrets.token_hex(24)
+              print(f"notes<<{end}\n{notes}\n{end}", file=out)
+
+      # A Nexus page number, file ID and file version ID are three different identifiers.
+      - name: Check Nexus credentials, main file and existing versions
+        id: target
+        shell: python
+        env:
+          API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          import json, os, re, urllib.request
+
+          def get(path):
+              req = urllib.request.Request("https://api.nexusmods.com/v3/" + path,
+                  headers={"apikey": os.environ["API_KEY"], "User-Agent": "Sprocket-Nexus-Release"})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)["data"]
+
+          if not os.environ["API_KEY"]:
+              raise SystemExit("Missing NEXUSMODS_API_KEY")
+          mod_id = os.environ["MOD_ID"]
+          mod = get("games/sprocket/mods/" + os.environ["SPROCKET_MOD"])
+          if str(mod["id"]) != mod_id:
+              raise SystemExit("Unexpected Nexus mod")
+          main = mod["main_file_version"]
+          current = get("games/sprocket/mod-file-versions/" + str(main["game_scoped_id"]))
+          file_id = str(current["file"]["id"])
+          if str(current["id"]) != str(main["id"]) or current["category"] != "main" or not re.fullmatch("[0-9]+", file_id):
+              raise SystemExit("Unexpected main file version")
+          files = get(f"mods/{mod_id}/files")["mod_files"]
+          if not any(str(f["id"]) == file_id and f["is_active"] for f in files):
+              raise SystemExit("Main file is not active on this page")
+          versions = get(f"mod-files/{file_id}/versions")["versions"]
+          target = os.environ["VERSION"]
+          known = {v["version"].lstrip("v") for v in versions}
+          def semver(v):
+              return tuple(map(int, v.split(".")))
+          if any(semver(v) > semver(target) for v in known if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", v)):
+              raise SystemExit("Nexus already has a newer release")
+          skip = target in known
+          print(f"Nexus mod {mod_id}, main file {file_id}, version {target}, already uploaded: {skip}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"file_id={file_id}\nskip={str(skip).lower()}", file=out)
+
+      - name: Publish main file and changelog
+        if: steps.target.outputs.skip == 'false' && (github.event_name == 'release' || inputs.publish)
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          mod_id: ${{ env.MOD_ID }}
+          file_id: ${{ steps.target.outputs.file_id }}
+          filename: ${{ steps.release.outputs.filename }}
+          display_name: '${{ env.TITLE }} - Sprocket ${{ steps.release.outputs.game }}'
+          description: 'For Sprocket ${{ steps.release.outputs.game }}. Requires Sprocket Mod Loader. Manual install only. Extract into the folder containing Sprocket.exe. Do not use Vortex.'
+          version: ${{ steps.release.outputs.version }}
+          category: main
+          archive_existing_version: false
+          primary_mod_manager_download: true
+          allow_mod_manager_download: false
+          update_mod_version: true
+          changelog: ${{ steps.release.outputs.notes }}
