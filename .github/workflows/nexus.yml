@@ -27,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
+      FILE_ID: '8502219'
       MOD_ID: '37507949395990'
       SPROCKET_MOD: '22'
       TITLE: 'Sprocket Expedition'
@@ -100,22 +101,24 @@ jobs:
           mod = get("games/sprocket/mods/" + os.environ["SPROCKET_MOD"])
           if str(mod["id"]) != mod_id:
               raise SystemExit("Unexpected Nexus mod")
-          main = mod["main_file_version"]
-          current = get("games/sprocket/mod-file-versions/" + str(main["game_scoped_id"]))
-          file_id = str(current["file"]["id"])
-          if str(current["id"]) != str(main["id"]) or current["category"] != "main" or not re.fullmatch("[0-9]+", file_id):
-              raise SystemExit("Unexpected main file version")
+          # Pin the persistent main file even while Nexus is scanning a new version.
+          file_id = os.environ["FILE_ID"]
           files = get(f"mods/{mod_id}/files")["mod_files"]
           if not any(str(f["id"]) == file_id and f["is_active"] for f in files):
               raise SystemExit("Main file is not active on this page")
           versions = get(f"mod-files/{file_id}/versions")["versions"]
           target = os.environ["VERSION"]
+          for v in versions:
+              print("File version", v["game_scoped_id"], v["version"], v["category"],
+                    v["security_scan_status"], v["size_in_bytes"], "bytes")
           known = {v["version"].lstrip("v") for v in versions}
           def semver(v):
               return tuple(map(int, v.split(".")))
           if any(semver(v) > semver(target) for v in known if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", v)):
               raise SystemExit("Nexus already has a newer release")
           skip = target in known
+          if skip and not any(v["version"].lstrip("v") == target and v["category"] == "main" for v in versions):
+              raise SystemExit("This version exists but is no longer a main download")
           print(f"Nexus mod {mod_id}, main file {file_id}, version {target}, already uploaded: {skip}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print(f"file_id={file_id}\nskip={str(skip).lower()}", file=out)
@@ -137,3 +140,69 @@ jobs:
           allow_mod_manager_download: false
           update_mod_version: true
           changelog: ${{ steps.release.outputs.notes }}
+
+      - name: Check main download and refresh version references in the page
+        shell: python
+        env:
+          API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          VERSION: ${{ steps.release.outputs.version }}
+          GAME: ${{ steps.release.outputs.game }}
+          FILENAME: ${{ steps.release.outputs.filename }}
+          PUBLISH: ${{ github.event_name == 'release' || inputs.publish }}
+        run: |
+          import html, json, os, re, time, urllib.request
+
+          def nexus(path, patch=None):
+              req = urllib.request.Request("https://api.nexusmods.com/v3/" + path,
+                  headers={"apikey": os.environ["API_KEY"], "User-Agent": "Sprocket-Nexus-Release",
+                           "Content-Type": "application/json"},
+                  method="PATCH" if patch else "GET",
+                  data=json.dumps(patch).encode() if patch else None)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  if not patch:
+                      return json.load(response)["data"]
+
+          def plain(raw):
+              # The editor accepts BBCode. GET returns escaped text with stored line breaks.
+              return html.unescape(raw.replace("\r\n", "\n").replace("\n<br />", "\n"))
+
+          version = os.environ["VERSION"]
+          game = os.environ["GAME"]
+          filename = os.environ["FILENAME"]
+          endpoint = "mods/" + os.environ["MOD_ID"]
+          page = nexus(endpoint)
+          before = plain(page["description"])
+          after = before
+          def replace(pattern, text):
+              global after
+              after, count = re.subn(pattern, lambda _: text, after)
+              if count != 1:
+                  raise SystemExit("Page layout changed. Review the version references before editing.")
+          replace(r"SprocketExpedition-v[0-9.]+\.zip", filename)
+          heading = "Sprocket Expedition"
+          replace(r"Sprocket Expedition \([0-9.]+\)", f"Sprocket Expedition ({version})")
+          # Keep the optional tank pack and all other installation instructions intact.
+          title = "[size=4][b]" + heading + "[/b][/size]"
+          replace(re.escape(title) + r"(?:\n\[b\]Game version\[/b\] Sprocket [0-9.]+)?",
+                  title + f"\n[b]Game version[/b] Sprocket {game}")
+          print("Page preview:", heading, "for Sprocket", game, filename, "changed:", before != after)
+          if os.environ["PUBLISH"] != "true":
+              raise SystemExit(0)
+
+          versions = nexus("mod-files/" + os.environ["FILE_ID"] + "/versions")["versions"]
+          current, = [v for v in versions if v["version"].lstrip("v") == version and v["category"] == "main"]
+          print("Nexus file", current["game_scoped_id"], current["security_scan_status"], current["size_in_bytes"], "bytes")
+          if current["size_in_bytes"] != os.path.getsize(filename) or current["security_scan_status"] == "quarantined":
+              raise SystemExit("Check the uploaded file on Nexus")
+          if before != after:
+              state = nexus(endpoint)
+              if state["version"] != version or state["description"] != page["description"]:
+                  raise SystemExit("Page changed during the run. Check the version and retry.")
+              nexus(endpoint, {"description": after})
+              for _ in range(5):
+                  time.sleep(2)
+                  if plain(nexus(endpoint)["description"]) == after:
+                      print("Page verified")
+                      break
+              else:
+                  raise SystemExit("Check the saved Nexus description")
